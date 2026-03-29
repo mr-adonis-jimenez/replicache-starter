@@ -1,14 +1,22 @@
-# Pulling changes from replicache-todo
+# Development Notes
 
-This repo is forked from https://github.com/rocicorp/replicache-todo and most changes to the code will happen there.
+This project was originally forked from the [Replicache Todo template](https://github.com/rocicorp/replicache-todo) and has since been significantly enhanced with additional features, testing, and tooling.
 
-To pull changes:
+## Key Differences from Upstream
 
-```bash
-# Only need to do this once
-git remote add upstream git@github.com:rocicorp/replicache-todo.git
-git pull upstream
+- Upgraded to Next.js 14, React 18, TypeScript 5
+- Added Zod validation for all mutator inputs
+- Enhanced Todo model with priority, due dates, and tags
+- Added search/filter functionality
+- Added Vitest test suite
+- Added GitHub Actions CI/CD
+- Added Docker support
+- Replaced nanoid with `crypto.randomUUID()`
 
-# Make sure to ignore changes to README.md
-git merge upstream/main
-```
+## Quick Reference
+
+- Mutators: `src/mutators.ts`
+- Domain types + schemas: `src/todo.ts`
+- Components: `src/components/`
+- API handler: `pages/api/replicache/[op].ts`
+- Tests: `tests/`

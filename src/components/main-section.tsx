@@ -17,20 +17,14 @@ const MainSection = ({
   const todosCount = todos.length;
   const completed = todos.filter((todo) => todo.completed);
   const completedCount = completed.length;
-  const toggleAllValue = completedCount === todosCount;
+  const toggleAllValue = todosCount > 0 && completedCount === todosCount;
 
   const [filter, setFilter] = useState("All");
 
   const filteredTodos = todos.filter((todo) => {
-    if (filter === "All") {
-      return true;
-    }
-    if (filter === "Active") {
-      return !todo.completed;
-    }
-    if (filter === "Completed") {
-      return todo.completed;
-    }
+    if (filter === "All") return true;
+    if (filter === "Active") return !todo.completed;
+    if (filter === "Completed") return todo.completed;
     throw new Error("Unknown filter: " + filter);
   });
 
@@ -49,9 +43,10 @@ const MainSection = ({
           <input
             className="toggle-all"
             type="checkbox"
-            defaultChecked={toggleAllValue}
+            checked={toggleAllValue}
+            onChange={handleCompleteAll}
           />
-          <label onClick={handleCompleteAll} />
+          <label htmlFor="toggle-all" onClick={handleCompleteAll} />
         </span>
       )}
       <TodoList
