@@ -21,10 +21,16 @@ export default function TodoTextInput({
   const [textInput, setTextInput] = useState(initial);
   const ref = useRef<HTMLInputElement>(null);
 
-  const handleSubmit = async (e: KeyboardEvent<HTMLInputElement>) => {
+  const handleSubmit = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
-      onSubmit(textInput);
-      setTextInput("");
+      const trimmed = textInput.trim();
+      if (trimmed.length > 0) {
+        onSubmit(trimmed);
+        setTextInput("");
+      }
+    } else if (e.key === "Escape") {
+      setTextInput(initial);
+      ref.current?.blur();
     }
   };
 
@@ -32,9 +38,9 @@ export default function TodoTextInput({
     setTextInput(e.target.value);
   };
 
-  const handleBlur = (e: FocusEvent<HTMLInputElement>) => {
+  const handleBlur = (_e: FocusEvent<HTMLInputElement>) => {
     if (onBlur) {
-      onBlur(textInput);
+      onBlur(textInput.trim());
     }
   };
 
@@ -43,7 +49,7 @@ export default function TodoTextInput({
       ref={ref}
       className={classnames({
         edit: initial !== "",
-        "new-todo": initial == "",
+        "new-todo": initial === "",
       })}
       type="text"
       placeholder={placeholder}

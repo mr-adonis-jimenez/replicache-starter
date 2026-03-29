@@ -36,7 +36,7 @@ const Footer = ({
       </ul>
       {completed > 0 && (
         <button className="clear-completed" onClick={() => onDeleteCompleted()}>
-          Clear completed
+          Clear completed ({completed})
         </button>
       )}
     </footer>

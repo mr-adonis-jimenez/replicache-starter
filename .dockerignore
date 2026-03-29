@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.github
+.env
+.env.*
+*.md
+!README.md
+tests
+vitest.config.ts
+.eslintrc.json
+.claude
+.mcp.json
